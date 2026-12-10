@@ -57,7 +57,7 @@ select.lang{appearance:none;border:1px solid var(--line);background:transparent;
 .mark{position:absolute;left:50%;top:150px;transform:translateX(-50%);font:800 clamp(180px,34vw,460px)/1 var(--serif);letter-spacing:-.05em;color:var(--accent);opacity:.1;white-space:nowrap;pointer-events:none;user-select:none;transition:color .8s;-webkit-mask-image:linear-gradient(#000 30%,transparent 80%);mask-image:linear-gradient(#000 30%,transparent 80%)}
 .pill{position:relative;display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;color:var(--muted)}
 .pill .dots{display:flex}
-.pill .dots i{width:26px;height:26px;border-radius:50%;border:2px solid var(--paper);margin-left:-8px;display:grid;place-items:center;font-style:normal;font-size:13px;background:var(--accent-soft)}
+.pill .dots i{width:26px;height:26px;border-radius:50%;border:2px solid var(--paper);margin-left:-8px;display:grid;place-items:center;font-style:normal;font-size:13px}
 .pill .dots i:first-child{margin-left:0}
 .hero h1{position:relative;font-size:clamp(42px,8vw,92px);margin:22px auto 0;max-width:12em}
 .hero h1 em{font-style:normal;color:var(--accent-deep);transition:color .8s}
@@ -72,7 +72,7 @@ select.lang{appearance:none;border:1px solid var(--line);background:transparent;
 .float{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 40px -18px rgba(40,30,110,.35);text-align:left;font-size:14px;line-height:1.3;will-change:transform}
 .float b{display:block;font-weight:500;font-size:15px}
 .float small{color:var(--muted);font-size:13px}
-.float .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:var(--accent-soft);transition:background .8s}
+.float .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:var(--accent-soft);color:var(--accent-deep)}
 .f1{left:6%;top:34%}.f2{right:5%;top:22%}.f3{right:12%;top:62%}
 @media(max-width:820px){.f1{left:1%;top:42%}.f2{right:0;top:16%}.f3{display:none}.float{padding:9px 12px;font-size:12px}.float .ic{width:34px;height:34px;font-size:16px}}
 
@@ -80,6 +80,7 @@ select.lang{appearance:none;border:1px solid var(--line);background:transparent;
 section{position:relative}
 .sec{padding:clamp(80px,12vw,150px) 0}
 .head{text-align:center;margin-bottom:clamp(40px,6vw,72px)}
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 
@@ -89,7 +90,7 @@ section{position:relative}
 .step{min-height:62vh;display:flex;align-items:center}
 .step .card{width:100%;padding:26px 28px;border-radius:26px;background:var(--paper);border:1px solid var(--line);transition:transform .6s var(--ease),box-shadow .6s,border-color .6s,opacity .6s;opacity:.45;transform:scale(.97)}
 .step.on .card{opacity:1;transform:none;border-color:var(--accent);box-shadow:0 24px 50px -28px var(--accent-deep)}
-.step .num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-deep);font-size:22px;margin-bottom:14px;transition:background .6s}
+.step .num{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-deep);font-size:22px;margin-bottom:14px;transition:background .6s,color .6s}
 .step.on .num{background:var(--accent-deep);color:#fff}
 .step h3{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
 .step p{margin:0;color:var(--muted)}
@@ -121,7 +122,7 @@ section{position:relative}
 .ticket2{left:max(0%,calc(50% - 470px));right:auto;bottom:auto;top:10%;width:min(250px,56vw)}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .mode{padding:26px;border-radius:26px;background:var(--paper);border:1px solid var(--line)}
-.mode .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:var(--accent-soft);margin-bottom:14px}
+.mode .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;color:var(--accent-deep);background:var(--accent-soft);margin-bottom:14px}
 .mode h3{font-size:24px;margin-bottom:6px}
 .mode p{margin:0;color:var(--muted);font-size:16px}
 @media(max-width:820px){.modes{grid-template-columns:1fr}.ticket2{display:none}.ticket{right:0}}
@@ -130,7 +131,7 @@ section{position:relative}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .feat{padding:28px;border-radius:28px;background:var(--wash);overflow:hidden;position:relative;min-height:220px;transition:transform .5s var(--ease)}
 .feat:hover{transform:translateY(-4px)}
-.feat .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:var(--paper);margin-bottom:60px;box-shadow:0 8px 20px -10px rgba(40,30,110,.4)}
+.feat .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:24px;color:var(--accent-deep);background:var(--paper);margin-bottom:60px;box-shadow:0 8px 20px -10px rgba(40,30,110,.4)}
 .feat h3{font-size:24px;margin-bottom:6px}
 .feat p{margin:0;color:var(--muted);font-size:16px}
 .feat.wide{grid-column:span 2;background:var(--accent-soft)}
@@ -140,7 +141,7 @@ section{position:relative}
 
 /* facts */
 .facts{text-align:center;position:relative;overflow:hidden}
-.bub{position:absolute;width:74px;height:74px;border-radius:50%;background:var(--paper);box-shadow:0 14px 34px -14px rgba(40,30,110,.45);display:grid;place-items:center;font-size:34px;animation:bob 6s ease-in-out infinite;animation-delay:var(--b,0s)}
+.bub{position:absolute;width:74px;height:74px;border-radius:50%;background:var(--paper);box-shadow:0 14px 34px -14px rgba(40,30,110,.45);display:grid;place-items:center;font-size:32px;color:var(--accent-deep);animation:bob 6s ease-in-out infinite;animation-delay:var(--b,0s)}
 @keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
 .numbers{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-block:1px solid var(--line)}
 .numbers div{padding:34px 12px;text-align:left}
@@ -178,6 +179,22 @@ footer p{margin:6px 0 0;max-width:30em}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-paw" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
+<symbol id="i-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><path d="m8.5 8.5 7 7"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.500 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+</defs></svg>
 
 <nav><div class="bar">
   <a class="brand" href="#top"><img src="icon.png" alt=""><span class="appname">Focinho</span></a>
@@ -194,7 +211,7 @@ footer p{margin:6px 0 0;max-width:30em}
 <header class="hero" id="top">
   <div class="mark appname" aria-hidden="true">Focinho</div>
   <div class="wrap">
-    <div class="pill rv"><span class="dots" aria-hidden="true"><i>🐶</i><i>🐱</i><i>🐦</i><i>🐢</i></span><span data-t="pill"></span></div>
+    <div class="pill rv"><span class="dots" aria-hidden="true"><i style="background:#FF9A1F;color:#fff"><svg class="i"><use href="#i-paw"/></svg></i><i style="background:#8E7CFF;color:#fff"><svg class="i"><use href="#i-paw"/></svg></i><i style="background:#2F9E5B;color:#fff"><svg class="i"><use href="#i-paw"/></svg></i><i style="background:#F0607A;color:#fff"><svg class="i"><use href="#i-paw"/></svg></i></span><span data-t="pill"></span></div>
     <h1 class="rv" style="--d:.08s" id="h1"></h1>
     <p class="lead rv" style="--d:.16s" data-t="hero_sub"></p>
     <div class="cta-row rv" style="--d:.24s">
@@ -203,9 +220,9 @@ footer p{margin:6px 0 0;max-width:30em}
     </div>
   </div>
   <div class="stage wrap" id="stage">
-    <div class="float f1 rv" style="--d:.5s"><span class="ic">💉</span><div><b data-t="f1a"></b><small data-t="f1b"></small></div></div>
-    <div class="float f2 rv" style="--d:.65s"><span class="ic">💊</span><div><b data-t="f2a"></b><small data-t="f2b"></small></div></div>
-    <div class="float f3 rv" style="--d:.8s"><span class="ic">⚖️</span><div><b data-t="f3a"></b><small data-t="f3b"></small></div></div>
+    <div class="float f1 rv" style="--d:.5s"><span class="ic"><svg class="i"><use href="#i-syringe"/></svg></span><div><b data-t="f1a"></b><small data-t="f1b"></small></div></div>
+    <div class="float f2 rv" style="--d:.65s"><span class="ic"><svg class="i"><use href="#i-pill"/></svg></span><div><b data-t="f2a"></b><small data-t="f2b"></small></div></div>
+    <div class="float f3 rv" style="--d:.8s"><span class="ic"><svg class="i"><use href="#i-chart"/></svg></span><div><b data-t="f3a"></b><small data-t="f3b"></small></div></div>
     <div class="phone" id="heroPhone"><div class="scr"><img data-shot="inicio" alt="" width="620" height="1244"></div></div>
   </div>
 </header>
@@ -215,10 +232,10 @@ footer p{margin:6px 0 0;max-width:30em}
     <div class="head"><h2 class="rv" data-t="how_h"></h2><p class="lead rv" style="--d:.08s" data-t="how_p"></p></div>
     <div class="steps">
       <div class="step-list" id="stepList">
-        <div class="step" data-i="0"><div class="card"><div class="num">🐾</div><h3 data-t="s1h"></h3><p data-t="s1p"></p></div></div>
-        <div class="step" data-i="1"><div class="card"><div class="num">💉</div><h3 data-t="s2h"></h3><p data-t="s2p"></p></div></div>
-        <div class="step" data-i="2"><div class="card"><div class="num">💊</div><h3 data-t="s3h"></h3><p data-t="s3p"></p></div></div>
-        <div class="step" data-i="3"><div class="card"><div class="num">⚖️</div><h3 data-t="s4h"></h3><p data-t="s4p"></p></div></div>
+        <div class="step" data-i="0"><div class="card"><div class="num"><svg class="i"><use href="#i-paw"/></svg></div><h3 data-t="s1h"></h3><p data-t="s1p"></p></div></div>
+        <div class="step" data-i="1"><div class="card"><div class="num"><svg class="i"><use href="#i-syringe"/></svg></div><h3 data-t="s2h"></h3><p data-t="s2p"></p></div></div>
+        <div class="step" data-i="2"><div class="card"><div class="num"><svg class="i"><use href="#i-pill"/></svg></div><h3 data-t="s3h"></h3><p data-t="s3p"></p></div></div>
+        <div class="step" data-i="3"><div class="card"><div class="num"><svg class="i"><use href="#i-chart"/></svg></div><h3 data-t="s4h"></h3><p data-t="s4p"></p></div></div>
       </div>
       <div class="sticky"><div class="glow"></div>
         <div class="phone"><div class="scr swap" id="swap">
@@ -241,13 +258,13 @@ footer p{margin:6px 0 0;max-width:30em}
       </div></div>
       <div class="ring b"></div>
       <div class="phone"><div class="scr"><img data-shot="documentos" alt="" loading="lazy" width="620" height="1244"></div></div>
-      <div class="ticket ticket2"><small data-t="tk_a"></small><div class="code">M4PX 7Q2K</div><div class="ok">✓ <span data-t="tk_b"></span></div></div>
-      <div class="ticket"><small data-t="tk_c"></small><div class="code">K7M2 QX9P</div><div class="ok">⏱ <span data-t="tk_d"></span></div></div>
+      <div class="ticket ticket2"><small data-t="tk_a"></small><div class="code">M4PX 7Q2K</div><div class="ok"><svg class="i"><use href="#i-check"/></svg> <span data-t="tk_b"></span></div></div>
+      <div class="ticket"><small data-t="tk_c"></small><div class="code">K7M2 QX9P</div><div class="ok"><svg class="i"><use href="#i-clock"/></svg> <span data-t="tk_d"></span></div></div>
     </div>
     <div class="modes">
-      <div class="mode rv"><div class="ic">👥</div><h3 data-t="m1h"></h3><p data-t="m1p"></p></div>
-      <div class="mode rv" style="--d:.1s"><div class="ic">📨</div><h3 data-t="m2h"></h3><p data-t="m2p"></p></div>
-      <div class="mode rv" style="--d:.2s"><div class="ic">⏳</div><h3 data-t="m3h"></h3><p data-t="m3p"></p></div>
+      <div class="mode rv"><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><h3 data-t="m1h"></h3><p data-t="m1p"></p></div>
+      <div class="mode rv" style="--d:.1s"><div class="ic"><svg class="i"><use href="#i-send"/></svg></div><h3 data-t="m2h"></h3><p data-t="m2p"></p></div>
+      <div class="mode rv" style="--d:.2s"><div class="ic"><svg class="i"><use href="#i-hourglass"/></svg></div><h3 data-t="m3h"></h3><p data-t="m3p"></p></div>
     </div>
   </div>
 </section>
@@ -256,21 +273,21 @@ footer p{margin:6px 0 0;max-width:30em}
   <div class="wrap">
     <div class="head"><h2 class="rv" data-t="ft_h"></h2></div>
     <div class="grid">
-      <div class="feat wide rv"><div class="ic">🎨</div><h3 data-t="ft1h"></h3><p data-t="ft1p"></p>
+      <div class="feat wide rv"><div class="ic"><svg class="i"><use href="#i-drop"/></svg></div><h3 data-t="ft1h"></h3><p data-t="ft1p"></p>
         <div class="sw" aria-hidden="true"><i style="background:#FF9A1F"></i><i style="background:#8E7CFF"></i><i style="background:#2F9E5B"></i><i style="background:#F0607A"></i><i style="background:#3D74FF"></i><i style="background:#12B5A6"></i><i style="background:#F5B800"></i><i style="background:#4A4F5C"></i></div></div>
-      <div class="feat rv" style="--d:.1s"><div class="ic">🪪</div><h3 data-t="ft2h"></h3><p data-t="ft2p"></p></div>
-      <div class="feat rv"><div class="ic">📄</div><h3 data-t="ft3h"></h3><p data-t="ft3p"></p></div>
-      <div class="feat rv" style="--d:.1s"><div class="ic">🔔</div><h3 data-t="ft4h"></h3><p data-t="ft4p"></p></div>
-      <div class="feat rv" style="--d:.2s"><div class="ic">🎂</div><h3 data-t="ft5h"></h3><p data-t="ft5p"></p></div>
+      <div class="feat rv" style="--d:.1s"><div class="ic"><svg class="i"><use href="#i-card"/></svg></div><h3 data-t="ft2h"></h3><p data-t="ft2p"></p></div>
+      <div class="feat rv"><div class="ic"><svg class="i"><use href="#i-file"/></svg></div><h3 data-t="ft3h"></h3><p data-t="ft3p"></p></div>
+      <div class="feat rv" style="--d:.1s"><div class="ic"><svg class="i"><use href="#i-bell"/></svg></div><h3 data-t="ft4h"></h3><p data-t="ft4p"></p></div>
+      <div class="feat rv" style="--d:.2s"><div class="ic"><svg class="i"><use href="#i-cake"/></svg></div><h3 data-t="ft5h"></h3><p data-t="ft5p"></p></div>
     </div>
   </div>
 </section>
 
 <section class="sec facts">
-  <div class="bub" style="left:6%;top:14%;--b:0s">🐾</div>
-  <div class="bub" style="left:19%;top:42%;--b:1.2s">💊</div>
-  <div class="bub" style="right:7%;top:12%;--b:.6s">🎂</div>
-  <div class="bub" style="right:18%;top:44%;--b:1.8s">💉</div>
+  <div class="bub" style="left:6%;top:14%;--b:0s"><svg class="i"><use href="#i-paw"/></svg></div>
+  <div class="bub" style="left:19%;top:42%;--b:1.2s"><svg class="i"><use href="#i-pill"/></svg></div>
+  <div class="bub" style="right:7%;top:12%;--b:.6s"><svg class="i"><use href="#i-cake"/></svg></div>
+  <div class="bub" style="right:18%;top:44%;--b:1.8s"><svg class="i"><use href="#i-syringe"/></svg></div>
   <div class="wrap">
     <h2 class="rv" data-t="fa_h"></h2>
     <p class="lead rv" style="--d:.08s" data-t="fa_p"></p>
@@ -305,12 +322,12 @@ footer p{margin:6px 0 0;max-width:30em}
 const D={
 pt:{app:'Focinho',title:'O cuidado do seu pet, em um só lugar',nav_how:'Como funciona',nav_share:'Cuidar junto',nav_cta:'Baixar',
 pill:'Cães, gatos, aves, répteis e mais',h1:'O cuidado do seu pet, em um só lugar.',hero_sub:'Carteirinha de saúde, vacinas, remédios, peso e documentos. Tudo organizado, com lembrete na hora certa.',cta:'Baixar na App Store',cta2:'Ver como funciona',
-f1a:'Vermífugo',f1b:'Dia 24 de dez',f2a:'Dose dada às 08:00',f2b:'por Renan',f3a:'Peso',f3b:'4,2 kg · +0,1 kg',
+f1a:'Vermífugo',f1b:'Dia 24 de dez',f2a:'Dose dada às 08:00',f2b:'por Renan',f3a:'Peso',f3b:'Atualizado em 10 dez',
 how_h:'É fácil começar',how_p:'Do cadastro ao primeiro lembrete em poucos minutos.',
 s1h:'Cadastre seu pet',s1p:'Nome, foto, espécie e a cor do banner. O app inteiro passa a vestir a cor dele.',
 s2h:'Guarde a carteirinha de saúde',s2p:'Vacinas, vermífugos e consultas num só lugar, com lembrete antes de vencer.',
 s3h:'Acompanhe os remédios',s3p:'Cada dose marcada mostra quem deu e a que horas. Ninguém dá em dobro.',
-s4h:'Veja o peso evoluir',s4p:'Registre o peso e acompanhe a curva ao longo do tempo.',
+s4h:'Fique de olho no peso',s4p:'Registre o peso e acompanhe a curva ao longo do tempo.',
 sh_h:'Cuidem juntos, de qualquer lugar.',sh_p:'Um código, sete dias para usar. Quem recebe entra com Apple ou Google e o pet aparece na hora.',
 tk_a:'Convite aceito',tk_b:'Beatriz já vê a Mia',tk_c:'Convite Focinho',tk_d:'Vale por 7 dias',
 m1h:'Compartilhar',m1p:'Vocês dois veem e atualizam o pet. Você revoga o acesso quando quiser.',
@@ -328,12 +345,12 @@ dl_h:'Comece agora',dl_p:'Baixe o app e cadastre o primeiro pet em poucos minuto
 foot:'O cuidado do seu pet, em um só lugar.'},
 en:{app:'Snout',title:'Your pet’s care, all in one place',nav_how:'How it works',nav_share:'Share care',nav_cta:'Get the app',
 pill:'Dogs, cats, birds, reptiles and more',h1:'Your pet’s care, all in one place.',hero_sub:'Health record, vaccines, meds, weight and documents. Organized, with reminders at the right time.',cta:'Get it on the App Store',cta2:'See how it works',
-f1a:'Dewormer',f1b:'Dec 24',f2a:'Dose given at 08:00',f2b:'by Renan',f3a:'Weight',f3b:'9.3 lb · +0.2 lb',
+f1a:'Dewormer',f1b:'Dec 24',f2a:'Dose given at 08:00',f2b:'by Renan',f3a:'Weight',f3b:'Updated Dec 10',
 how_h:'Easy to get started',how_p:'From sign-up to your first reminder in a few minutes.',
 s1h:'Add your pet',s1p:'Name, photo, species and banner colour. The whole app wears their colour.',
 s2h:'Keep the health record',s2p:'Vaccines, dewormers and visits in one place, with a reminder before they expire.',
 s3h:'Track the meds',s3p:'Every dose shows who gave it and when. Nobody doubles up.',
-s4h:'Watch the weight',s4p:'Log weight and follow the curve over time.',
+s4h:'Keep an eye on the weight',s4p:'Log weight and follow the curve over time.',
 sh_h:'Care together, from anywhere.',sh_p:'One code, seven days to use it. Whoever receives it signs in with Apple or Google and the pet shows up right away.',
 tk_a:'Invite accepted',tk_b:'Beatriz can already see Mia',tk_c:'Snout invite',tk_d:'Valid for 7 days',
 m1h:'Share',m1p:'You both see and update the pet. You can revoke access any time.',
@@ -351,12 +368,12 @@ dl_h:'Get started',dl_p:'Download the app and add your first pet in a few minute
 foot:'Your pet’s care, all in one place.'},
 es:{app:'Focinho',title:'El cuidado de tu mascota, en un solo lugar',nav_how:'Cómo funciona',nav_share:'Cuidar juntos',nav_cta:'Descargar',
 pill:'Perros, gatos, aves, reptiles y más',h1:'El cuidado de tu mascota, en un solo lugar.',hero_sub:'Cartilla de salud, vacunas, medicinas, peso y documentos. Todo organizado, con recordatorios a tiempo.',cta:'Descargar en App Store',cta2:'Ver cómo funciona',
-f1a:'Desparasitante',f1b:'24 de dic',f2a:'Dosis dada a las 08:00',f2b:'por Renan',f3a:'Peso',f3b:'4,2 kg · +0,1 kg',
+f1a:'Desparasitante',f1b:'24 de dic',f2a:'Dosis dada a las 08:00',f2b:'por Renan',f3a:'Peso',f3b:'Actualizado el 10 dic',
 how_h:'Empezar es fácil',how_p:'Del registro al primer recordatorio en pocos minutos.',
 s1h:'Registra a tu mascota',s1p:'Nombre, foto, especie y color del banner. Toda la app se viste de su color.',
 s2h:'Guarda la cartilla de salud',s2p:'Vacunas, desparasitantes y consultas en un solo lugar, con aviso antes de vencer.',
 s3h:'Sigue las medicinas',s3p:'Cada dosis marcada muestra quién la dio y a qué hora. Nadie repite.',
-s4h:'Mira cómo evoluciona el peso',s4p:'Registra el peso y sigue la curva con el tiempo.',
+s4h:'Vigila el peso',s4p:'Registra el peso y sigue la curva con el tiempo.',
 sh_h:'Cuiden juntos, desde donde estén.',sh_p:'Un código, siete días para usarlo. Quien lo recibe entra con Apple o Google y la mascota aparece al instante.',
 tk_a:'Invitación aceptada',tk_b:'Beatriz ya ve a Mia',tk_c:'Invitación Focinho',tk_d:'Vale 7 días',
 m1h:'Compartir',m1p:'Los dos ven y actualizan la mascota. Puedes quitar el acceso cuando quieras.',
@@ -374,12 +391,12 @@ dl_h:'Empieza ahora',dl_p:'Descarga la app y registra a tu primera mascota en po
 foot:'El cuidado de tu mascota, en un solo lugar.'},
 fr:{app:'Snout',title:'Les soins de ton animal, au même endroit',nav_how:'Comment ça marche',nav_share:'Partager les soins',nav_cta:'Télécharger',
 pill:'Chiens, chats, oiseaux, reptiles et plus',h1:'Les soins de ton animal, au même endroit.',hero_sub:'Carnet de santé, vaccins, médicaments, poids et documents. Tout est rangé, avec des rappels au bon moment.',cta:'Télécharger sur l’App Store',cta2:'Voir comment ça marche',
-f1a:'Vermifuge',f1b:'24 déc.',f2a:'Dose donnée à 08:00',f2b:'par Renan',f3a:'Poids',f3b:'4,2 kg · +0,1 kg',
+f1a:'Vermifuge',f1b:'24 déc.',f2a:'Dose donnée à 08:00',f2b:'par Renan',f3a:'Poids',f3b:'Mis à jour le 10 déc.',
 how_h:'C’est facile de commencer',how_p:'De l’inscription au premier rappel en quelques minutes.',
 s1h:'Ajoute ton animal',s1p:'Nom, photo, espèce et couleur de bannière. Toute l’app prend sa couleur.',
 s2h:'Garde le carnet de santé',s2p:'Vaccins, vermifuges et visites au même endroit, avec un rappel avant l’échéance.',
 s3h:'Suis les médicaments',s3p:'Chaque dose indique qui l’a donnée et à quelle heure. Pas de double dose.',
-s4h:'Suis l’évolution du poids',s4p:'Note le poids et suis la courbe dans le temps.',
+s4h:'Garde un œil sur le poids',s4p:'Note le poids et suis la courbe dans le temps.',
 sh_h:'Prenez soin ensemble, où que vous soyez.',sh_p:'Un code, sept jours pour l’utiliser. Celui qui le reçoit se connecte avec Apple ou Google et l’animal apparaît aussitôt.',
 tk_a:'Invitation acceptée',tk_b:'Beatriz voit déjà Mia',tk_c:'Invitation Snout',tk_d:'Valable 7 jours',
 m1h:'Partager',m1p:'Vous voyez et mettez à jour l’animal tous les deux. Tu peux retirer l’accès à tout moment.',
@@ -397,12 +414,12 @@ dl_h:'Commence maintenant',dl_p:'Télécharge l’app et ajoute ton premier anim
 foot:'Les soins de ton animal, au même endroit.'},
 de:{app:'Snout',title:'Die Pflege deines Tieres, an einem Ort',nav_how:'So funktioniert’s',nav_share:'Gemeinsam pflegen',nav_cta:'Laden',
 pill:'Hunde, Katzen, Vögel, Reptilien und mehr',h1:'Die Pflege deines Tieres, an einem Ort.',hero_sub:'Gesundheitspass, Impfungen, Medikamente, Gewicht und Dokumente. Alles geordnet, mit Erinnerung zur richtigen Zeit.',cta:'Im App Store laden',cta2:'So funktioniert’s',
-f1a:'Entwurmung',f1b:'24. Dez.',f2a:'Dosis um 08:00 gegeben',f2b:'von Renan',f3a:'Gewicht',f3b:'4,2 kg · +0,1 kg',
+f1a:'Entwurmung',f1b:'24. Dez.',f2a:'Dosis um 08:00 gegeben',f2b:'von Renan',f3a:'Gewicht',f3b:'Aktualisiert am 10. Dez.',
 how_h:'Ganz einfach starten',how_p:'Von der Anmeldung bis zur ersten Erinnerung in wenigen Minuten.',
 s1h:'Tier anlegen',s1p:'Name, Foto, Art und Bannerfarbe. Die ganze App trägt seine Farbe.',
 s2h:'Gesundheitspass führen',s2p:'Impfungen, Entwurmungen und Termine an einem Ort, mit Erinnerung vor Ablauf.',
 s3h:'Medikamente im Blick',s3p:'Jede Dosis zeigt, wer sie gegeben hat und wann. Niemand gibt doppelt.',
-s4h:'Gewicht verfolgen',s4p:'Gewicht eintragen und die Kurve über die Zeit sehen.',
+s4h:'Behalte das Gewicht im Blick',s4p:'Gewicht eintragen und die Kurve über die Zeit sehen.',
 sh_h:'Gemeinsam pflegen, von überall.',sh_p:'Ein Code, sieben Tage gültig. Wer ihn bekommt, meldet sich mit Apple oder Google an und das Tier erscheint sofort.',
 tk_a:'Einladung angenommen',tk_b:'Beatriz sieht Mia schon',tk_c:'Snout-Einladung',tk_d:'Gilt 7 Tage',
 m1h:'Teilen',m1p:'Ihr beide seht und aktualisiert das Tier. Du kannst den Zugriff jederzeit entziehen.',
