@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --brand:#6A53F0;--brand-dark:#4B38C8;--accent:#8E7CFF;--accent-deep:#6F5CF0;--accent-soft:#EEEAFF;
+  --brand:#6A53F0;--brand-dark:#4B38C8;--accent:#8E7CFF;--accent-deep:#6A53F0;--accent-soft:#EEEAFF;
   --ink:#17181C;--muted:#5F6472;--paper:#FFFFFF;--wash:#F6F5FB;--line:#E6E4F0;
   --serif:Fraunces,Georgia,serif;--sans:Rubik,system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -435,14 +435,6 @@ function apply(l){
 }
 $('#lang').addEventListener('change',e=>apply(e.target.value));
 apply(lang);
-
-/* the page wears the colour of a different pet every few seconds, like the app does */
-const PET=[['#FF9A1F','#E27C00','#FFF0DB'],['#8E7CFF','#6F5CF0','#EEEAFF'],['#2F9E5B','#1F7E44','#DDF3E6'],['#F0607A','#D43F5C','#FFE3E8'],['#3D74FF','#2B5BE0','#E1EAFF'],['#12B5A6','#0E8F83','#D9F5F2']];
-let pi=1;const root=document.documentElement.style;
-function paint(){const [a,d,s]=PET[pi%PET.length];root.setProperty('--accent',a);root.setProperty('--accent-deep',d);
-  root.setProperty('--accent-soft',s);pi++}
-paint();
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(paint,3200);
 
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
