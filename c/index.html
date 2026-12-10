@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convite Focinho</title>
+<meta name="description" content="Alguém convidou você para cuidar de um pet no Focinho.">
+<meta name="theme-color" content="#6A53F0">
+<meta property="og:title" content="Convite Focinho">
+<meta property="og:description" content="Alguém convidou você para cuidar de um pet. Abra o convite.">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#6A53F0;--brand-dark:#4B38C8;--ink:#17181C;--muted:#5F6472;--paper:#FFFFFF;--tile:#F1F2F5;--line:#E3E5EA}
+@media (prefers-color-scheme:dark){:root{--ink:#F4F5F8;--muted:#A6ABB8;--paper:#14151A;--tile:#22242C;--line:#2E313B}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--paper);color:var(--ink);font-family:Rubik,system-ui,sans-serif;display:flex;flex-direction:column}
+header{background:var(--brand);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 24px 72px;border-radius:0 0 32px 32px;text-align:center}
+header img{width:56px;height:56px;border-radius:14px;display:block;margin:0 auto 14px}
+h1{font:800 30px/1.15 Fraunces,Georgia,serif;margin:0 0 6px}
+header p{margin:0;opacity:.9;font-size:16px}
+main{width:100%;max-width:460px;margin:-48px auto 0;padding:0 20px 32px;flex:1}
+.ticket{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 14px 30px rgba(75,56,200,.16);text-align:center}
+.label{font-size:14px;color:var(--muted);margin:0 0 8px}
+.code{font:600 38px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;margin:0 0 18px;word-break:break-all;user-select:all}
+button,a.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:999px;border:0;font:500 17px Rubik,sans-serif;text-decoration:none;cursor:pointer}
+.primary{background:var(--brand);color:#fff}
+.primary:active{background:var(--brand-dark)}
+.soft{background:var(--tile);color:var(--ink);margin-top:10px}
+.steps{margin:26px 4px 0;padding:0;list-style:none;color:var(--muted);font-size:15px;line-height:1.5}
+.steps li{margin-bottom:8px}
+.steps b{color:var(--ink);font-weight:500}
+.empty{display:none}
+a.store{display:block;text-align:center;margin-top:22px;color:var(--brand);font-weight:500;text-decoration:none}
+@media (prefers-color-scheme:dark){a.store{color:#A99BFF}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+<img src="../icon.png" alt="">
+<h1 id="title"></h1>
+<p id="sub"></p>
+</header>
+<main>
+<section class="ticket" id="ticket">
+<p class="label" id="label"></p>
+<p class="code" id="code"></p>
+<button class="primary" id="copy"></button>
+<a class="btn soft" id="open"></a>
+</section>
+<ol class="steps" id="steps"></ol>
+<a class="store" id="store" href="https://apps.apple.com/app/id6829944983"></a>
+</main>
+<script>
+const L={
+pt:{app:'Focinho',title:'Você recebeu um convite',sub:'Para cuidar de um pet no {app}.',label:'Código do convite',copy:'Copiar código',copied:'Copiado',open:'Abrir no app',store:'Não tem o app? Baixar na App Store',steps:['<b>Abra o app</b> e entre com Apple ou Google.','Toque em <b>"Tenho um código de convite"</b>.','Cole o código. Ele vale por 7 dias e só pode ser usado uma vez.'],none:'Código não encontrado'},
+en:{app:'Snout',title:'You got an invite',sub:'To look after a pet on {app}.',label:'Invite code',copy:'Copy code',copied:'Copied',open:'Open in the app',store:'No app yet? Get it on the App Store',steps:['<b>Open the app</b> and sign in with Apple or Google.','Tap <b>"I have an invite code"</b>.','Paste the code. It is valid for 7 days and works once.'],none:'Code not found'},
+es:{app:'Focinho',title:'Recibiste una invitación',sub:'Para cuidar a una mascota en {app}.',label:'Código de invitación',copy:'Copiar código',copied:'Copiado',open:'Abrir en la app',store:'¿Aún no tienes la app? Descárgala en la App Store',steps:['<b>Abre la app</b> e inicia sesión con Apple o Google.','Toca <b>"Tengo un código de invitación"</b>.','Pega el código. Vale 7 días y solo se usa una vez.'],none:'Código no encontrado'},
+fr:{app:'Snout',title:'Tu as reçu une invitation',sub:'Pour t\'occuper d\'un animal sur {app}.',label:'Code d\'invitation',copy:'Copier le code',copied:'Copié',open:'Ouvrir dans l\'app',store:'Pas encore l\'app ? Télécharge-la sur l\'App Store',steps:['<b>Ouvre l\'app</b> et connecte-toi avec Apple ou Google.','Touche <b>« J\'ai un code d\'invitation »</b>.','Colle le code. Il est valable 7 jours et ne sert qu\'une fois.'],none:'Code introuvable'},
+de:{app:'Snout',title:'Du hast eine Einladung',sub:'Um ein Tier in {app} zu betreuen.',label:'Einladungscode',copy:'Code kopieren',copied:'Kopiert',open:'In der App öffnen',store:'Noch keine App? Im App Store laden',steps:['<b>Öffne die App</b> und melde dich mit Apple oder Google an.','Tippe auf <b>„Ich habe einen Einladungscode“</b>.','Füge den Code ein. Er gilt 7 Tage und nur einmal.'],none:'Code nicht gefunden'}
+};
+const lang=(navigator.language||'pt').slice(0,2);const T=L[lang]||L.en;
+const p=new URLSearchParams(location.search);
+const raw=(p.get('code')||location.pathname.split('/').filter(Boolean)[1]||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,12);
+document.documentElement.lang=L[lang]?lang:'en';
+document.title=T.app+' · '+T.title;
+const $=id=>document.getElementById(id);
+$('title').textContent=T.title;$('sub').textContent=T.sub.replace('{app}',T.app);
+$('label').textContent=T.label;$('code').textContent=raw?raw.slice(0,raw.length/2)+' '+raw.slice(raw.length/2):'—';
+$('copy').textContent=T.copy;$('open').textContent=T.open;$('open').href='petapp://convite?code='+raw;
+$('store').textContent=T.store;
+$('steps').innerHTML=T.steps.map(s=>'<li>'+s+'</li>').join('');
+if(!raw){$('copy').style.display='none';$('open').style.display='none';$('label').textContent=T.none}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(raw)}catch(e){const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
+$('copy').textContent=T.copied;setTimeout(()=>$('copy').textContent=T.copy,2000)};
+</script>
+</body>
+</html>
